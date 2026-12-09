@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applications of Derivatives | Interactive Quiz</title>
+<style>
+:root{--cream:#f5f0e8;--paper:#fffdf9;--ink:#40372f;--muted:#8b7d70;--line:#e7ded2;--accent:#9a8068;--accent-dark:#725b47;--good:#54765b;--bad:#a75c50}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;min-height:100vh;padding:34px 16px}
+.wrap{max-width:780px;margin:auto}.top{text-align:center;margin:10px auto 26px}.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:3px;color:var(--accent);text-transform:uppercase}.top h1{font-size:clamp(30px,6vw,46px);font-weight:normal;margin:12px 0 8px}.top p{font:14px/1.6 Arial,sans-serif;color:var(--muted);margin:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,36px);box-shadow:0 12px 36px #55432b0b}
+.meta{display:flex;justify-content:space-between;gap:12px;align-items:center;font:12px Arial,sans-serif;color:var(--muted);margin-bottom:13px}.pill{border:1px solid var(--line);border-radius:30px;padding:7px 11px}
+.track{height:5px;background:#eee7de;border-radius:8px;overflow:hidden;margin-bottom:28px}.bar{height:100%;width:0;background:var(--accent);transition:width .25s}
+.qnum{font:11px Arial,sans-serif;letter-spacing:2px;color:var(--accent);text-transform:uppercase}.question{font-size:clamp(21px,4vw,27px);line-height:1.35;font-weight:normal;margin:12px 0 22px}
+.options{display:grid;gap:11px}.option{width:100%;text-align:left;border:1px solid var(--line);background:#fffefa;border-radius:12px;padding:15px 16px;color:var(--ink);font:14px/1.45 Arial,sans-serif;cursor:pointer;transition:.18s;display:flex;gap:12px;align-items:center}.option:hover{border-color:var(--accent);background:#faf6f0}.letter{width:27px;height:27px;flex:0 0 27px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font:12px Georgia;color:var(--accent-dark)}.option.selected{border-color:var(--accent);background:#f2eade;box-shadow:inset 0 0 0 1px var(--accent)}.option.selected .letter{background:var(--accent-dark);color:white;border-color:var(--accent-dark)}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.btn{border:0;border-radius:30px;padding:13px 22px;background:var(--accent-dark);color:white;font:600 13px Arial,sans-serif;cursor:pointer}.btn:disabled{opacity:.35;cursor:not-allowed}.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--accent-dark)}
+.result{text-align:center;display:none}.result.show{display:block}.score{font-size:64px;color:var(--accent-dark);margin:14px 0 5px}.result h2{font-weight:normal;font-size:30px;margin:8px}.result p{font:14px/1.6 Arial,sans-serif;color:var(--muted)}.review{text-align:left;margin-top:25px;border-top:1px solid var(--line);padding-top:18px}.review-item{font:13px/1.55 Arial,sans-serif;padding:12px 0;border-bottom:1px solid var(--line)}.review-item strong{display:block;margin-bottom:4px}.correct-answer{color:var(--good)}.your-wrong{color:var(--bad)}.footer{text-align:center;color:var(--muted);font:11px Arial,sans-serif;margin:20px 0}
+@media(max-width:480px){body{padding:20px 12px}.actions .btn{padding:12px 16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Interactive mini e-book · Mathematics</div>
+  <h1>Applications of Derivatives</h1>
+  <p>Test your understanding with 8 questions.</p>
+</header>
+<main class="card">
+  <section id="quiz">
+    <div class="meta"><span id="progressText">QUESTION 1 OF 8</span><span class="pill" id="answered">0 of 8 answered</span></div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+    <div class="qnum" id="qnum">Question 01</div>
+    <h2 class="question" id="question"></h2>
+    <div class="options" id="options"></div>
+    <div class="actions">
+      <button class="btn secondary" id="restart" type="button">Restart quiz</button>
+      <button class="btn" id="next" type="button" disabled>Next question →</button>
+    </div>
+  </section>
+  <section class="result" id="result">
+    <div class="eyebrow">Quiz completed</div>
+    <div class="score" id="score">0/8</div>
+    <h2 id="resultTitle">Well done!</h2>
+    <p id="resultText"></p>
+    <button class="btn" id="again" type="button">Try again</button>
+    <div class="review" id="review"></div>
+  </section>
+</main>
+<div class="footer">LEARN · PRACTISE · UNDERSTAND</div>
+</div>
+<script>
+const questions = [
+ {q:"What does the derivative of a function represent?",o:["The instantaneous rate of change","The total area under the graph","The y-intercept of the function","The domain of the function"],a:0,e:"The derivative measures the instantaneous rate at which the function changes with respect to its input."},
+ {q:"If f′(x) > 0 throughout an interval, what happens to the function on that interval?",o:["It is decreasing","It is increasing","It is always zero","It has no derivative"],a:1,e:"A positive derivative means the graph rises as x increases, so the function is increasing."},
+ {q:"If f′(x) < 0 throughout an interval, the function is:",o:["Increasing","Constant","Decreasing","At a local maximum"],a:2,e:"A negative derivative means the graph falls as x increases, so the function is decreasing."},
+ {q:"Which statement describes a critical number c of a function f?",o:["f(c) must equal zero","c must be the largest x-value","f′(c) must equal 1","f(c) is defined, and f′(c) = 0 or f′(c) does not exist"],a:3,e:"A critical number is in the domain of f and is a point where the derivative is zero or does not exist."},
+ {q:"At a critical point, the derivative changes from positive to negative. What does this indicate?",o:["A local maximum","A local minimum","Neither maximum nor minimum","A vertical asymptote"],a:0,e:"Positive to negative means increasing then decreasing, so the point is a local maximum."},
+ {q:"At a critical point, the derivative changes from negative to positive. What does this indicate?",o:["A local maximum","A local minimum","The function is undefined","The function is constant everywhere"],a:1,e:"Negative to positive means decreasing then increasing, so the point is a local minimum."},
+ {q:"Find the critical number of f(x) = x² − 6x + 5.",o:["x = 1","x = 2","x = 3","x = 6"],a:2,e:"Differentiate: f′(x) = 2x − 6. Set it equal to zero: 2x − 6 = 0, so x = 3. This is the critical number."},
+ {q:"A rectangle has a fixed perimeter. What does an optimization problem usually aim to find?",o:["The colour of the rectangle","The largest possible area","The smallest x-coordinate only","The derivative's notation"],a:1,e:"Optimization uses derivatives to find maximum or minimum values. With a fixed perimeter, the classic goal is to find the rectangle with the greatest area."}
+];
+let index=0, answers=Array(questions.length).fill(null);
+const $=id=>document.getElementById(id);
+function render(){
+ const item=questions[index];
+ $("progressText").textContent=`QUESTION ${index+1} OF ${questions.length}`;
+ $("answered").textContent=`${answers.filter(v=>v!==null).length} of ${questions.length} answered`;
+ $("bar").style.width=`${(index)/questions.length*100}%`;
+ $("qnum").textContent=`Question ${String(index+1).padStart(2,"0")}`;
+ $("question").textContent=item.q;
+ $("options").innerHTML="";
+ item.o.forEach((option,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="option";
+  if(answers[index]===i)b.classList.add("selected");
+  const letter=document.createElement("span");letter.className="letter";letter.textContent=String.fromCharCode(65+i);
+  const label=document.createElement("span");label.textContent=option;b.append(letter,label);
+  b.addEventListener("click",()=>{answers[index]=i;render()});
+  $("options").appendChild(b);
+ });
+ $("next").disabled=answers[index]===null;
+ $("next").textContent=index===questions.length-1?"Submit quiz":"Next question →";
+}
+function finish(){
+ const unanswered=answers.filter(v=>v===null).length;
+ if(unanswered>0){alert(`Please answer all ${questions.length} questions before submitting. You have ${unanswered} unanswered.`);return}
+ $("quiz").style.display="none";$("result").classList.add("show");
+ const score=answers.reduce((n,v,i)=>n+(v===questions[i].a?1:0),0);
+ const percent=Math.round(score/questions.length*100);
+ $("score").textContent=`${score}/8`;
+ $("resultTitle").textContent=score===8?"Excellent work!":score>=6?"Great job!":score>=4?"Good effort!":"Keep practising!";
+ $("resultText").textContent=`Your final score is ${score} out of 8 points (${percent}%). Review the answers and explanations below.`;
+ $("review").innerHTML="<strong>Answer review</strong>";
+ questions.forEach((q,i)=>{
+  const d=document.createElement("div");d.className="review-item";
+  const title=document.createElement("strong");title.textContent=`${i+1}. ${q.q}`;
+  const your=document.createElement("div");your.textContent=`Your answer: ${q.o[answers[i]]}`;your.className=answers[i]===q.a?"correct-answer":"your-wrong";
+  const answer=document.createElement("div");answer.textContent=`Correct answer: ${q.o[q.a]}`;answer.className="correct-answer";
+  const explanation=document.createElement("div");explanation.textContent=q.e;
+  d.append(title,your,answer,explanation);$("review").appendChild(d);
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function reset(){index=0;answers=Array(questions.length).fill(null);$("quiz").style.display="block";$("result").classList.remove("show");render();window.scrollTo({top:0,behavior:"smooth"})}
+$("next").addEventListener("click",()=>{if(index<questions.length-1){index++;render()}else finish()});
+$("restart").addEventListener("click",reset);$("again").addEventListener("click",reset);
+render();
+</script>
+</body>
+</html>
